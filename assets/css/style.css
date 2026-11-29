@@ -429,7 +429,7 @@ button {
   color: var(--color-ink-body);
 }
 
-/*Section 2: Statistik Ringkas */
+/* Section 2: Statistik Ringkas */
 .stats-section {
   background-color: var(--color-bg-sage);
   padding-block: 42px;
@@ -464,9 +464,7 @@ button {
   color: var(--color-ink-body);
 }
 
-/* ==========================================================================
-   Section 3: Potret Kebun
-   ========================================================================== */
+/*Section 3: Potret Kebun*/
 .potret-section {
   padding-block: 44px 72px;
   background-color: var(--color-bg-canvas);
@@ -490,9 +488,7 @@ button {
   margin: 0;
 }
 
-/* ==========================================================================
-   Section 4: Tentang TEFA Kebun Inovasi + Visi & Misi
-   ========================================================================== */
+/* Section 4: Tentang TEFA Kebun Inovasi + Visi & Misi */
 .about-section {
   padding-block: 56px 84px;
   background-color: var(--color-bg-canvas);
@@ -665,9 +661,7 @@ button {
   color: var(--color-ink-primary);
 }
 
-/* ==========================================================================
-   Section 5: Cerita dari Kebun
-   ========================================================================== */
+/* Section 5: Cerita dari Kebun */
 .stories-section {
   background-color: var(--color-bg-stories);
   padding-block: 68px 76px;
@@ -694,9 +688,7 @@ button {
   flex-direction: column;
 }
 
-/* ==========================================================================
-   Section 6: Temukan Kebun Kita (Lokasi & Kontak)
-   ========================================================================== */
+/* Section 6: Temukan Kebun Kita (Lokasi & Kontak) */
 .location-section {
   background-color: var(--color-bg-canvas);
   padding-block: 72px 88px;
@@ -875,9 +867,7 @@ button {
   text-underline-offset: 3px;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
+/* Footer */
 .site-footer {
   background-color: var(--color-forest);
   color: var(--color-white);
@@ -941,9 +931,7 @@ button {
   color: var(--color-white-muted);
 }
 
-/* ==========================================================================
-   Motion & Scroll Reveal
-   ========================================================================== */
+/* Motion & Scroll Reveal */
 @keyframes heroFadeIn {
   from {
     opacity: 0;
@@ -972,9 +960,7 @@ button {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
+/* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .hero-intro,
   .location-header {
