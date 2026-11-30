@@ -745,7 +745,8 @@ button {
   color: var(--color-ink-primary);
 }
 
-.pengelola { padding-block: 40px 56px; }
+/* Struktur Pengelola (bagian dari Section 4) */
+.struktur-pengelola { margin-top: 48px; }.pengelola { padding-block: 40px 56px; }
 
 .pengelola .pengelola__grid {
   display: grid;
