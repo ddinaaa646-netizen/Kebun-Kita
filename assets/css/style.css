@@ -661,6 +661,96 @@ button {
   color: var(--color-ink-primary);
 }
 
+/* Struktur Pengelola (bagian dari Section 4) */
+.struktur-pengelola { margin-top: 48px; }
+.org-grid { ... }
+.struktur-pengelola { margin-top: 48px; }
+
+.org-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.org-card {
+  background: #eceee3;
+  border: 1px solid #dfe2d3;
+  border-radius: 12px;
+  padding: 10px 10px 14px;
+  text-align: center;
+}
+
+.org-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.org-photo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 36%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  background: #c4c4c4;
+  border-radius: 50%;
+}
+.org-photo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -18%;
+  width: 78%;
+  height: 52%;
+  transform: translateX(-50%);
+  background: #c4c4c4;
+  border-radius: 50% 50% 0 0;
+}
+
+img.org-photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+img.org-photo::before,
+img.org-photo::after { display: none; }
+
+.org-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: #d3e9d8;
+  color: #2f7d4a;
+}
+
+.org-name {
+  margin: 0;
+  font-family: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.org-card--lead .org-name { font-weight: 700; }
+
+.org-role {
+  margin: 2px 0 0;
+  font-size: 0.65rem;
+  color: #4a4f43;
+}
+
+@media (max-width: 700px) {
+  .org-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* Section 5: Cerita dari Kebun */
 .stories-section {
   background-color: var(--color-bg-stories);
