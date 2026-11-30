@@ -555,90 +555,6 @@ button {
   color: var(--color-ink-muted);
 }
 
-/* Edukasi */
-.edu-section {
-  background-color: var(--color-bg-canvas);
-}
-
-.edu-intro {
-  padding-block: 56px 32px;
-}
-
-.edu-intro-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  color: var(--color-ink-primary);
-}
-
-.edu-intro-lead {
-  margin-top: 8px;
-  font-size: 14.5px;
-  color: var(--color-ink-body);
-}
-
-.edu-row {
-  padding-block: 48px;
-}
-
-.edu-row--sage {
-  background-color: var(--color-bg-sage);
-}
-
-.edu-row--light {
-  background-color: var(--color-bg-canvas);
-}
-
-.edu-row-inner {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 48px;
-  max-width: 900px;
-  margin-inline: auto;
-}
-
-/* baris dengan gambar di kanan */
-.edu-row-inner--reverse .edu-row-media {
-  order: 2;
-}
-
-.media-frame--edu {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-lg);
-  max-width: 380px;
-  width: 100%;
-  margin-inline: auto;
-}
-
-.edu-row-title {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 500;
-  margin-bottom: 10px;
-  color: var(--color-ink-primary);
-}
-
-.edu-row-text {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--color-ink-body);
-  max-width: 48ch;
-}
-
-@media (max-width: 768px) {
-  .edu-row-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .edu-row-inner--reverse .edu-row-media {
-    order: 0;
-  }
-}
-
 /* Visi & Misi Grid */
 .vision-mission-grid {
   margin-top: 56px;
@@ -745,6 +661,85 @@ button {
   color: var(--color-ink-primary);
 }
 
+/* Edukasi */
+.edu-section {
+  background-color: var(--color-bg-canvas);
+}
+
+.edu-intro {
+  padding-block: 56px 32px;
+}
+
+.edu-intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-primary);
+}
+
+.edu-intro-lead {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: var(--color-ink-body);
+}
+
+.edu-row {
+  padding-block: 48px;
+}
+
+.edu-row--sage {
+  background-color: var(--color-bg-sage);
+}
+
+.edu-row--light {
+  background-color: var(--color-bg-canvas);
+}
+
+.edu-row-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 48px;
+}
+
+/* baris dengan gambar di kanan */
+.edu-row-inner--reverse .edu-row-media {
+  order: 1;
+}
+
+.media-frame--edu {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+
+.edu-row-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: var(--color-ink-primary);
+}
+
+.edu-row-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-ink-body);
+  max-width: 48ch;
+}
+
+@media (max-width: 768px) {
+  .edu-row-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .edu-row-inner--reverse .edu-row-media {
+    order: 0;
+  }
+}
+
 /* Struktur Pengelola (bagian dari Section 4) */
 .struktur-pengelola { margin-top: 48px; }.pengelola { padding-block: 40px 56px; }
 
@@ -805,6 +800,63 @@ button {
 @media (max-width: 420px) {
   .pengelola .pengelola__grid { grid-template-columns: 190px; justify-content: center; }
 }
+
+/* Section 5: Cerita dari Kebun */
+.stories-section {
+  background-color: var(--color-bg-stories);
+  padding-block: 68px 76px;
+}
+
+.stories-header {
+  margin-bottom: 26px;
+}
+
+.stories-subtitle {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--color-ink-body);
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section: Alur Kunjungan */
+.flow-section {
+  background-color: var(--color-bg-header);
+  padding-block: 72px 80px;
+}
+
+.flow-header {
+  max-width: 620px;
+  margin-bottom: 36px;
+}
+
+.flow-lead {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--color-ink-body);
+}
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.flow-step {
+  position: relative;
+  padding-top: 8px;
+}
+
 /* garis penghubung antar langkah */
 .flow-step:not(:last-child)::after {
   content: "";
