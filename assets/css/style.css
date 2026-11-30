@@ -661,6 +661,85 @@ button {
   color: var(--color-ink-primary);
 }
 
+/* Edukasi */
+.edu-section {
+  background-color: var(--color-bg-canvas);
+}
+
+.edu-intro {
+  padding-block: 56px 32px;
+}
+
+.edu-intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-primary);
+}
+
+.edu-intro-lead {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: var(--color-ink-body);
+}
+
+.edu-row {
+  padding-block: 48px;
+}
+
+.edu-row--sage {
+  background-color: var(--color-bg-sage);
+}
+
+.edu-row--light {
+  background-color: var(--color-bg-canvas);
+}
+
+.edu-row-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 48px;
+}
+
+/* baris dengan gambar di kanan */
+.edu-row-inner--reverse .edu-row-media {
+  order: 2;
+}
+
+.media-frame--edu {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+
+.edu-row-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: var(--color-ink-primary);
+}
+
+.edu-row-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-ink-body);
+  max-width: 48ch;
+}
+
+@media (max-width: 768px) {
+  .edu-row-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .edu-row-inner--reverse .edu-row-media {
+    order: 0;
+  }
+}
+
 /* Struktur Pengelola (bagian dari Section 4) */
 .struktur-pengelola { margin-top: 48px; }.pengelola { padding-block: 40px 56px; }
 
