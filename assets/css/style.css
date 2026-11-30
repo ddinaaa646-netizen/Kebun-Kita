@@ -488,6 +488,296 @@ button {
   margin: 0;
 }
 
+/* Section 4: Tentang TEFA Kebun Inovasi + Visi & Misi */
+.about-section {
+  padding-block: 56px 84px;
+  background-color: var(--color-bg-canvas);
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-primary);
+  text-wrap: balance;
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: start;
+  gap: 44px 56px;
+}
+
+.about-copy .section-heading {
+  margin-bottom: 24px;
+}
+
+.body-text {
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--color-ink-body);
+  max-width: 60ch;
+}
+
+.body-text + .body-text {
+  margin-top: 18px;
+}
+
+.about-feature-body {
+  margin-top: 18px;
+}
+
+.about-feature-title {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--color-ink-primary);
+}
+
+.about-feature-desc {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--color-ink-body);
+}
+
+.about-keywords {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+/* Visi & Misi Grid */
+.vision-mission-grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.vm-card {
+  border-radius: var(--radius-lg);
+  padding: 34px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.vm-card--vision {
+  background-color: var(--color-forest);
+  color: var(--color-white);
+}
+
+.vm-card--mission {
+  background-color: var(--color-bg-sage);
+  color: var(--color-ink-primary);
+  border: 1px solid rgba(25, 58, 39, 0.05);
+}
+
+.vm-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.vm-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.vm-badge--light {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-forest);
+}
+
+.vm-badge--dark {
+  background-color: var(--color-forest);
+  color: var(--color-white);
+}
+
+.vm-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.vm-vision-text {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--color-white-soft);
+}
+
+.misi-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.misi-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 13px;
+  border-bottom: 1px solid rgba(25, 58, 39, 0.08);
+}
+
+.misi-item:first-child {
+  padding-top: 4px;
+}
+
+.misi-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.misi-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.misi-text {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-ink-primary);
+}
+
+/* Struktur Pengelola (bagian dari Section 4) */
+.struktur-pengelola { margin-top: 48px; }.pengelola { padding-block: 40px 56px; }
+
+.pengelola .pengelola__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 190px);
+  justify-content: start;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.pengelola .pengelola__kartu {
+  width: 190px;
+  background: #ebede3;
+  border: 1px solid #dcdfd0;
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+}
+
+.pengelola .pengelola__foto {
+  width: 100%;
+  height: 170px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pengelola .pengelola__foto img,
+.pengelola .pengelola__foto svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 170px;
+  display: block;
+}
+
+.pengelola .pengelola__foto img { object-fit: cover; }
+.pengelola .pengelola__foto svg * { fill: #c4c4c4; }
+
+.pengelola .pengelola__nama {
+  margin: 10px 0 2px;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.pengelola .pengelola__jabatan {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 860px) {
+  .pengelola .pengelola__grid { grid-template-columns: repeat(2, 190px); }
+}
+
+@media (max-width: 420px) {
+  .pengelola .pengelola__grid { grid-template-columns: 190px; justify-content: center; }
+}
+
+/* Section 5: Cerita dari Kebun */
+.stories-section {
+  background-color: var(--color-bg-stories);
+  padding-block: 68px 76px;
+}
+
+.stories-header {
+  margin-bottom: 26px;
+}
+
+.stories-subtitle {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--color-ink-body);
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section: Alur Kunjungan */
+.flow-section {
+  background-color: var(--color-bg-header);
+  padding-block: 72px 80px;
+}
+
+.flow-header {
+  max-width: 620px;
+  margin-bottom: 36px;
+}
+
+.flow-lead {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--color-ink-body);
+}
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.flow-step {
+  position: relative;
+  padding-top: 8px;
+}
+
 /* garis penghubung antar langkah */
 .flow-step:not(:last-child)::after {
   content: "";
