@@ -50,10 +50,19 @@
     return url.indexOf("https://www.google.com/maps/embed?") === 0;
   }
 
+  function computeScrollProgress(scrollY, documentHeight, viewportHeight) {
+    var maxScrollable = (documentHeight || 0) - (viewportHeight || 0);
+    if (maxScrollable <= 0) {
+      return 0;
+    }
+    return Math.max(0, Math.min(1, (scrollY || 0) / maxScrollable));
+  }
+
   var helpers = {
     computeActiveSectionId: computeActiveSectionId,
     formatCounterValue: formatCounterValue,
     isValidMapEmbedUrl: isValidMapEmbedUrl,
+    computeScrollProgress: computeScrollProgress,
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -69,19 +78,42 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /**
-   * 1. Navbar Mobile Toggle & Transisi Saat Scroll
+   * 1. Navbar Dua Halaman: Dropdown, Mobile Toggle, Progress & Scroll-Spy
    */
   function initNavigation() {
     var header = document.getElementById("site-header");
     var toggleBtn = document.getElementById("nav-toggle");
     var nav = document.getElementById("primary-nav");
+    var progressBar = document.getElementById("header-progress");
     var navLinks = Array.prototype.slice.call(
       document.querySelectorAll("[data-nav-link]")
+    );
+    var subLinks = Array.prototype.slice.call(
+      document.querySelectorAll("[data-nav-sublink]")
+    );
+    var dropdownItems = Array.prototype.slice.call(
+      document.querySelectorAll("[data-nav-dropdown]")
     );
 
     if (!header || !toggleBtn || !nav) {
       return;
     }
+
+    var setDropdownState = function (item, isOpen) {
+      item.classList.toggle("is-open", isOpen);
+      var btn = item.querySelector("[data-dropdown-toggle]");
+      if (btn) {
+        btn.setAttribute("aria-expanded", String(isOpen));
+      }
+    };
+
+    var closeAllDropdowns = function (exceptItem) {
+      dropdownItems.forEach(function (item) {
+        if (item !== exceptItem) {
+          setDropdownState(item, false);
+        }
+      });
+    };
 
     var setMenuState = function (isOpen) {
       nav.classList.toggle("is-open", isOpen);
@@ -91,6 +123,18 @@
         "aria-label",
         isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
       );
+
+      if (!isOpen) {
+        closeAllDropdowns(null);
+      } else if (window.innerWidth <= 920) {
+        // Buka otomatis submenu halaman aktif agar navigasi mobile langsung jelas
+        dropdownItems.forEach(function (item) {
+          var isCurrentPageDropdown = Boolean(
+            item.querySelector(".is-current-page")
+          );
+          setDropdownState(item, isCurrentPageDropdown);
+        });
+      }
     };
 
     toggleBtn.addEventListener("click", function () {
@@ -98,29 +142,63 @@
       setMenuState(!isCurrentlyOpen);
     });
 
-    // Tutup menu saat menekan tombol Escape
+    dropdownItems.forEach(function (item) {
+      var btn = item.querySelector("[data-dropdown-toggle]");
+      if (!btn) {
+        return;
+      }
+
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var willOpen = !item.classList.contains("is-open");
+        closeAllDropdowns(item);
+        setDropdownState(item, willOpen);
+      });
+    });
+
+    // Tutup dropdown atau menu mobile saat menekan tombol Escape
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      if (event.key !== "Escape") {
+        return;
+      }
+
+      var openDropdown = dropdownItems.find(function (item) {
+        return item.classList.contains("is-open");
+      });
+
+      if (openDropdown && window.innerWidth > 920) {
+        setDropdownState(openDropdown, false);
+        var btn = openDropdown.querySelector("[data-dropdown-toggle]");
+        if (btn) {
+          btn.focus();
+        }
+        return;
+      }
+
+      if (nav.classList.contains("is-open")) {
         setMenuState(false);
         toggleBtn.focus();
       }
     });
 
-    // Tutup menu saat klik di luar header pada mobile
+    // Tutup dropdown & menu mobile saat klik di luar header
     document.addEventListener("click", function (event) {
-      if (
-        nav.classList.contains("is-open") &&
-        !header.contains(event.target)
-      ) {
-        setMenuState(false);
+      if (!header.contains(event.target)) {
+        closeAllDropdowns(null);
+        if (nav.classList.contains("is-open")) {
+          setMenuState(false);
+        }
       }
     });
 
-    var setActiveLink = function (hash) {
-      navLinks.forEach(function (link) {
+    var setActiveLinks = function (links, hash, preserveCurrentPageAria) {
+      links.forEach(function (link) {
         var isMatch = link.getAttribute("href") === hash;
         link.classList.toggle("is-active", isMatch);
-        if (isMatch) {
+        if (preserveCurrentPageAria && link.classList.contains("is-current-page")) {
+          link.setAttribute("aria-current", "page");
+        } else if (isMatch) {
           link.setAttribute("aria-current", "location");
         } else {
           link.removeAttribute("aria-current");
@@ -128,11 +206,12 @@
       });
     };
 
-    // Smooth scroll dan highlight link aktif saat diklik
-    navLinks.forEach(function (link) {
+    var bindSmoothAnchor = function (link, onAfterScroll) {
       link.addEventListener("click", function (event) {
         var href = link.getAttribute("href");
         if (!href || href.charAt(0) !== "#") {
+          closeAllDropdowns(null);
+          setMenuState(false);
           return;
         }
 
@@ -142,6 +221,7 @@
         }
 
         event.preventDefault();
+        closeAllDropdowns(null);
         setMenuState(false);
 
         var headerOffset = header.offsetHeight || 76;
@@ -153,47 +233,98 @@
           behavior: prefersReducedMotion ? "auto" : "smooth",
         });
 
-        setActiveLink(href);
+        if (onAfterScroll) {
+          onAfterScroll(href);
+        }
 
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, "", href);
         }
       });
+    };
+
+    navLinks.forEach(function (link) {
+      bindSmoothAnchor(link, function (href) {
+        setActiveLinks(navLinks, href, true);
+      });
     });
 
-    // Efek bayangan navbar & penentuan section aktif ketika scroll
-    var sections = navLinks
-      .map(function (link) {
-        var href = link.getAttribute("href");
-        return href ? document.querySelector(href) : null;
-      })
-      .filter(Boolean);
+    subLinks.forEach(function (link) {
+      bindSmoothAnchor(link, function (href) {
+        setActiveLinks(subLinks, href, false);
+      });
+    });
+
+    var collectSections = function (links) {
+      var seen = {};
+      return links
+        .map(function (link) {
+          var href = link.getAttribute("href");
+          if (!href || href.charAt(0) !== "#" || seen[href]) {
+            return null;
+          }
+          seen[href] = true;
+          return document.querySelector(href);
+        })
+        .filter(Boolean);
+    };
+
+    var primarySections = collectSections(navLinks);
+    var subSections = collectSections(subLinks);
 
     var updateOnScroll = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
+      var scrollY = window.scrollY;
+      var headerHeight = header.offsetHeight || 76;
+      var viewportHeight = window.innerHeight;
+      var documentHeight = document.documentElement.scrollHeight;
 
-      var sectionMetrics = sections.map(function (section) {
-        return {
-          id: section.id,
-          offsetTop: section.offsetTop,
-        };
-      });
+      header.classList.toggle("is-scrolled", scrollY > 12);
 
-      var activeId = computeActiveSectionId({
-        scrollY: window.scrollY,
-        headerHeight: header.offsetHeight || 76,
-        viewportHeight: window.innerHeight,
-        documentHeight: document.documentElement.scrollHeight,
-        sections: sectionMetrics,
-      });
+      if (progressBar) {
+        var ratio = computeScrollProgress(scrollY, documentHeight, viewportHeight);
+        progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      }
 
-      setActiveLink(activeId);
+      if (primarySections.length) {
+        var primaryMetrics = primarySections.map(function (section) {
+          return { id: section.id, offsetTop: section.offsetTop };
+        });
+
+        var activePrimaryId = computeActiveSectionId({
+          scrollY: scrollY,
+          headerHeight: headerHeight,
+          viewportHeight: viewportHeight,
+          documentHeight: documentHeight,
+          sections: primaryMetrics,
+        });
+
+        setActiveLinks(navLinks, activePrimaryId, true);
+      }
+
+      if (subSections.length) {
+        var subMetrics = subSections.map(function (section) {
+          return { id: section.id, offsetTop: section.offsetTop };
+        });
+
+        var activeSubId = computeActiveSectionId({
+          scrollY: scrollY,
+          headerHeight: headerHeight,
+          viewportHeight: viewportHeight,
+          documentHeight: documentHeight,
+          sections: subMetrics,
+        });
+
+        setActiveLinks(subLinks, activeSubId, false);
+      }
     };
 
     window.addEventListener("scroll", updateOnScroll, { passive: true });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 768 && nav.classList.contains("is-open")) {
-        setMenuState(false);
+      if (window.innerWidth > 920) {
+        closeAllDropdowns(null);
+        if (nav.classList.contains("is-open")) {
+          setMenuState(false);
+        }
       }
     });
 

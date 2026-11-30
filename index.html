@@ -30,7 +30,7 @@
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a
-          href="#beranda"
+          href="index.html"
           class="brand-link"
           aria-label="Beranda Kebun Kita — Politeknik Negeri Jember"
         >
@@ -65,34 +65,142 @@
 
         <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
           <ul class="nav-list">
-            <li>
-              <a href="#beranda" class="nav-link is-active" data-nav-link>
-                Beranda
-              </a>
+            <li class="nav-item nav-item--dropdown" data-nav-dropdown>
+              <div class="nav-item-trigger">
+                <a
+                  href="#beranda"
+                  class="nav-link is-active is-current-page"
+                  aria-current="page"
+                  data-nav-link
+                >
+                  Beranda
+                </a>
+                <button
+                  type="button"
+                  class="nav-dropdown-toggle"
+                  aria-label="Tampilkan daftar bagian Beranda"
+                  aria-expanded="false"
+                  aria-controls="dropdown-beranda"
+                  data-dropdown-toggle
+                >
+                  <svg
+                    class="nav-chevron"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+              </div>
+              <div class="nav-dropdown" id="dropdown-beranda">
+                <p class="nav-dropdown-label">Halaman Beranda</p>
+                <ul class="nav-dropdown-list">
+                  <li>
+                    <a href="#potret-kebun" class="nav-sublink" data-nav-sublink>
+                      Potret Kebun
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#tentang-tefa" class="nav-sublink" data-nav-sublink>
+                      Tentang TEFA
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#visi-misi" class="nav-sublink" data-nav-sublink>
+                      Visi &amp; Misi
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </li>
-            <li>
-              <a href="#tentang-tefa" class="nav-link" data-nav-link>
-                Tentang TEFA
-              </a>
-            </li>
-            <li>
-              <a href="#alur-kunjungan" class="nav-link" data-nav-link>
-                Alur Kunjungan
-              </a>
-            </li>
-            <li>
-              <a href="#galeri" class="nav-link" data-nav-link>
-                Galeri
-              </a>
-            </li>
-            <li>
-              <a href="#lokasi-kontak" class="nav-link" data-nav-link>
-                Lokasi &amp; Kontak
-              </a>
+
+            <li class="nav-item nav-item--dropdown" data-nav-dropdown>
+              <div class="nav-item-trigger">
+                <a href="tentang-kami.html" class="nav-link" data-nav-link>
+                  Tentang Kami
+                </a>
+                <button
+                  type="button"
+                  class="nav-dropdown-toggle"
+                  aria-label="Tampilkan daftar bagian Tentang Kami"
+                  aria-expanded="false"
+                  aria-controls="dropdown-tentang"
+                  data-dropdown-toggle
+                >
+                  <svg
+                    class="nav-chevron"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+              </div>
+              <div class="nav-dropdown" id="dropdown-tentang">
+                <p class="nav-dropdown-label">Halaman Tentang Kami</p>
+                <ul class="nav-dropdown-list">
+                  <li>
+                    <a
+                      href="tentang-kami.html#struktur-pengelola"
+                      class="nav-sublink"
+                      data-nav-sublink
+                    >
+                      Struktur Pengelola
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="tentang-kami.html#edukasi"
+                      class="nav-sublink"
+                      data-nav-sublink
+                    >
+                      Program Edukasi
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="tentang-kami.html#galeri"
+                      class="nav-sublink"
+                      data-nav-sublink
+                    >
+                      Galeri Kegiatan
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="tentang-kami.html#lokasi-kontak"
+                      class="nav-sublink"
+                      data-nav-sublink
+                    >
+                      Lokasi &amp; Kontak
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="tentang-kami.html#alur-kunjungan"
+                      class="nav-sublink"
+                      data-nav-sublink
+                    >
+                      Alur Kunjungan
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </li>
           </ul>
         </nav>
       </div>
+      <div class="header-progress" id="header-progress" aria-hidden="true"></div>
     </header>
 
     <main id="konten-utama">
@@ -156,7 +264,7 @@
       </section>
 
       <!-- Section 3: Potret Kebun -->
-      <section class="potret-section" aria-labelledby="potret-heading">
+      <section class="potret-section" id="potret-kebun" aria-labelledby="potret-heading">
         <div class="container">
           <h2 class="section-kicker-heading reveal" id="potret-heading">
             Potret kebun
@@ -259,7 +367,7 @@
             </article>
           </div>
 
-          <div class="vision-mission-grid">
+          <div class="vision-mission-grid" id="visi-misi">
             <article class="vm-card vm-card--vision reveal">
               <div class="vm-header">
                 <span class="vm-badge vm-badge--light" aria-hidden="true">V</span>
@@ -304,338 +412,40 @@
         </div>
       </section>
       
-      <!-- Section: Struktur Pengelola -->
-<section class="pengelola" id="struktur-pengelola" aria-labelledby="pengelola-heading">
-  <div class="container">
-    <h2 class="section-heading reveal" id="pengelola-heading">Struktur Pengelola</h2>
-
-    <div class="pengelola__grid">
-      <article class="pengelola__kartu reveal">
-        <div class="pengelola__foto">
-          <!-- Ganti dengan foto asli: <img src="img/ujang.jpg" alt="Ujang Tri Cah"> -->
-          <svg viewBox="0 0 440 440" role="img" aria-label="Foto belum tersedia"><circle cx="220" cy="175" r="79"/><path d="M49 440c0-110 70-160 171-160s171 50 171 160z"/></svg>
-        </div>
-        <p class="pengelola__nama">Ujang Tri Cah</p>
-        <p class="pengelola__jabatan">Manajer</p>
-      </article>
-
-      <article class="pengelola__kartu reveal">
-        <div class="pengelola__foto">
-          <svg viewBox="0 0 440 440" role="img" aria-label="Foto belum tersedia"><circle cx="220" cy="175" r="79"/><path d="M49 440c0-110 70-160 171-160s171 50 171 160z"/></svg>
-        </div>
-        <p class="pengelola__nama">sugianto</p>
-        <p class="pengelola__jabatan">Koordinator Produksi</p>
-      </article>
-
-      <article class="pengelola__kartu reveal">
-        <div class="pengelola__foto">
-          <svg viewBox="0 0 440 440" role="img" aria-label="Foto belum tersedia"><circle cx="220" cy="175" r="79"/><path d="M49 440c0-110 70-160 171-160s171 50 171 160z"/></svg>
-        </div>
-        <p class="pengelola__nama">tosan</p>
-        <p class="pengelola__jabatan">Koordinator Smart Farming</p>
-      </article>
-
-      <article class="pengelola__kartu reveal">
-        <div class="pengelola__foto">
-          <svg viewBox="0 0 440 440" role="img" aria-label="Foto belum tersedia"><circle cx="220" cy="175" r="79"/><path d="M49 440c0-110 70-160 171-160s171 50 171 160z"/></svg>
-        </div>
-        <p class="pengelola__nama">lalang</p>
-        <p class="pengelola__jabatan">Marketing &amp; Distribusi</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-      <!-- Section: Edukasi -->
-      <section class="edu-section" id="edukasi" aria-labelledby="edu-heading">
-        <div class="container edu-intro reveal">
-          <h2 class="edu-intro-title" id="edu-heading">Edukasi di Kebun Inovasi</h2>
-          <p class="edu-intro-lead">
-            Tiga hal yang bisa dipelajari dan dialami langsung di kebun.
-          </p>
-        </div>
-
-        <div class="edu-row edu-row--sage">
-          <div class="container edu-row-inner">
-            <figure class="edu-row-media reveal">
-              <div class="media-frame media-frame--edu">
-                <img src="assets/images/edukasi-vokasi.jpg" alt="Mahasiswa mengamati tanaman di kebun" class="media-img" decoding="async" />
-              </div>
-            </figure>
-            <div class="edu-row-copy reveal" data-reveal-delay="100">
-              <h3 class="edu-row-title">Pembelajaran Vokasi</h3>
-              <p class="edu-row-text">
-                Di Kebun Inovasi, mahasiswa belajar lewat praktik nyata, mulai dari
-                persiapan lahan, penanaman, perawatan, sampai panen, dengan pola
-                learning by doing.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="edu-row edu-row--light">
-          <div class="container edu-row-inner edu-row-inner--reverse">
-            <figure class="edu-row-media reveal">
-              <div class="media-frame media-frame--edu">
-                <img src="assets/images/edukasi-hortikultura.jpg" alt="Peserta merawat sayuran hidroponik" class="media-img" decoding="async" />
-              </div>
-            </figure>
-            <div class="edu-row-copy reveal" data-reveal-delay="100">
-              <h3 class="edu-row-title">Budidaya Hortikultura</h3>
-              <p class="edu-row-text">
-                Pengunjung bisa mengenal teknik budidaya sayuran dan buah, seperti
-                melon dan sayuran hidroponik, dengan penjelasan yang mudah dipahami.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="edu-row edu-row--sage">
-          <div class="container edu-row-inner">
-            <figure class="edu-row-media reveal">
-              <div class="media-frame media-frame--edu">
-                <img src="assets/images/edukasi-agrowisata.jpg" alt="Tangan menanam bibit di tanah" class="media-img" decoding="async" />
-              </div>
-            </figure>
-            <div class="edu-row-copy reveal" data-reveal-delay="100">
-              <h3 class="edu-row-title">Agrowisata Edukasi</h3>
-              <p class="edu-row-text">
-                Kebun terbuka untuk kunjungan belajar dari sekolah, komunitas, dan
-                instansi, lengkap dengan pendampingan dari pengelola kebun.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Alur Pemesanan Kunjungan -->
-<section class="flow-section" id="alur-kunjungan" aria-labelledby="flow-heading">
-  <div class="container">
-    <div class="flow-header reveal">
-      <h2 class="section-heading" id="flow-heading">Alur pemesanan kunjungan</h2>
-      <p class="flow-lead">
-        Ingin berkunjung bersama sekolah, komunitas, atau keluarga? Ikuti
-        langkah sederhana berikut.
-      </p>
-    </div>
-
-    <ol class="flow-steps">
-      <li class="flow-step reveal">
-        <span class="flow-num" aria-hidden="true">1</span>
-        <h3 class="flow-title">Hubungi pengelola</h3>
-        <p class="flow-desc">
-          Kirim pesan lewat WhatsApp atau email untuk menyampaikan niat berkunjung.
-        </p>
-      </li>
-
-      <li class="flow-step reveal" data-reveal-delay="100">
-        <span class="flow-num" aria-hidden="true">2</span>
-        <h3 class="flow-title">Sampaikan rencana</h3>
-        <p class="flow-desc">
-          Sebutkan nama instansi, jumlah peserta, tanggal yang diinginkan, dan
-          kebutuhan kegiatan.
-        </p>
-      </li>
-
-      <li class="flow-step reveal" data-reveal-delay="200">
-        <span class="flow-num" aria-hidden="true">3</span>
-        <h3 class="flow-title">Tunggu konfirmasi</h3>
-        <p class="flow-desc">
-          Pengelola akan mengecek jadwal dan mengabari kamu bahwa kunjungan
-          disetujui atau perlu diganti tanggalnya.
-        </p>
-      </li>
-
-      <li class="flow-step reveal" data-reveal-delay="300">
-        <span class="flow-num" aria-hidden="true">4</span>
-        <h3 class="flow-title">Datang &amp; belajar</h3>
-        <p class="flow-desc">
-          Datang sesuai jadwal dan ikuti kegiatan bersama pendamping di kebun.
-        </p>
-      </li>
-    </ol>
-
-    <div class="flow-cta reveal">
-      <a href="https://wa.me/6281249443602" class="flow-btn">Hubungi via WhatsApp</a>
-      <a href="mailto:tefakebuninovasi@polije.ac.id" class="flow-btn flow-btn--ghost">
-        Kirim Email
-      </a>
-    </div>
-  </div>
-</section>
-
-
-      <!-- Section 5: Cerita dari Kebun -->
-      <section class="stories-section" id="galeri" aria-labelledby="stories-heading">
-        <div class="container">
-          <div class="stories-header reveal">
-            <h2 class="section-heading" id="stories-heading">Cerita dari kebun</h2>
-            <p class="stories-subtitle">
-              Dokumentasi pembelajaran, kunjungan, dan kegiatan lapangan
+      <!-- Section 5: Discover Our Garden (Shortcut ke Tentang Kami) -->
+      <section class="discover-section" aria-labelledby="discover-heading">
+        <div class="container discover-inner">
+          <div class="discover-copy reveal">
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>DISCOVER OUR GARDEN</span>
             </p>
-          </div>
-
-          <div class="stories-grid">
-            <figure class="story-card reveal">
-              <div class="media-frame media-frame--story">
-                <img
-                  src="assets/images/cerita-kegiatan-budidaya.jpg"
-                  alt="Kegiatan edukasi budidaya bersama peserta kunjungan di Kebun Inovasi POLIJE"
-                  class="media-img"
-                  decoding="async"
-                />
-              </div>
-            </figure>
-
-            <figure class="story-card reveal" data-reveal-delay="100">
-              <div class="media-frame media-frame--story">
-                <img
-                  src="assets/images/cerita-pembelajaran-kebun.jpg"
-                  alt="Mahasiswa melaksanakan praktik pembelajaran langsung di lahan Kebun Inovasi POLIJE"
-                  class="media-img"
-                  decoding="async"
-                />
-              </div>
-            </figure>
-
-            <figure class="story-card reveal" data-reveal-delay="200">
-              <div class="media-frame media-frame--story">
-                <img
-                  src="assets/images/cerita-hasil-panen.jpg"
-                  alt="Dokumentasi hasil panen melon dan produk pertanian Kebun Inovasi POLIJE"
-                  class="media-img"
-                  decoding="async"
-                />
-              </div>
-            </figure>
-
-            <figure class="story-card reveal">
-              <div class="media-frame media-frame--story">
-                <img
-                  src="assets/images/cerita-kunjungan-edukasi.jpg"
-                  alt="Dokumentasi kunjungan edukasi di Kebun Inovasi POLIJE"
-                  class="media-img"
-                  decoding="async"
-                />
-              </div>
-            </figure>
-
-            <figure class="story-card reveal" data-reveal-delay="100">
-              <div class="media-frame media-frame--story">
-                <img
-                  src="assets/images/cerita-kegiatan-lapangan.jpg"
-                  alt="Dokumentasi kegiatan lapangan di Kebun Inovasi POLIJE"
-                  class="media-img"
-                  decoding="async"
-                />
-              </div>
-            </figure>
-
-            <figure class="story-card reveal" data-reveal-delay="200">
-              <div class="media-frame media-frame--story">
-                <img
-                  src="assets/images/cerita-perawatan-tanaman.jpg"
-                  alt="Dokumentasi perawatan tanaman di Kebun Inovasi POLIJE"
-                  class="media-img"
-                  decoding="async"
-                />
-              </div>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 6: Temukan Kebun Kita (Lokasi & Kontak) -->
-      <section class="location-section" id="lokasi-kontak" aria-labelledby="location-heading">
-        <div class="container">
-          <div class="location-header reveal">
-            <h2 class="section-heading" id="location-heading">
-              Temukan kebun kita
+            <h2 class="section-heading discover-heading" id="discover-heading">
+              Lebih Dekat dengan Kebun Kita
             </h2>
-            <p class="location-lead">
-              Informasi lokasi dan kontak pengelola untuk mengenal kebun lebih
-              dekat atau merencanakan kunjungan.
+            <p class="discover-desc">
+              Kenali struktur pengelola, program edukasi, galeri kegiatan, alur
+              pemesanan kunjungan, serta lokasi Kebun Inovasi POLIJE.
             </p>
           </div>
 
-          <div class="location-grid">
-            <div class="map-card reveal">
-              <iframe
-                id="kebun-map-iframe"
-                class="map-iframe"
-                title="Peta lokasi Kebun Inovasi POLIJE"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2833.523572364188!2d113.7259483!3d-8.1574899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd695924d992c91%3A0x42e6942ddc43a5fa!2sKebun%20Inovasi%20POLIJE!5e1!3m2!1sid!2sid!4v1795441825680!5m2!1sid!2sid"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-
-              <button
-                type="button"
-                id="map-recenter-btn"
-                class="map-recenter-btn"
-                aria-label="Pusatkan ulang peta ke Kebun Inovasi POLIJE"
+          <div class="discover-action reveal" data-reveal-delay="100">
+            <a href="tentang-kami.html" class="discover-btn">
+              <span>Tentang Kami</span>
+              <svg
+                class="discover-btn-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <svg
-                  class="map-recenter-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M12 2v3" />
-                  <path d="M12 19v3" />
-                  <path d="M2 12h3" />
-                  <path d="M19 12h3" />
-                  <circle cx="12" cy="12" r="7" />
-                </svg>
-                <span>Pusatkan Peta</span>
-              </button>
-
-              <p
-                id="map-status"
-                class="map-status"
-                role="status"
-                aria-live="polite"
-              ></p>
-            </div>
-
-            <div class="contact-details reveal" data-reveal-delay="120">
-              <h3 class="contact-org">Kebun Inovasi Polije</h3>
-              <p class="contact-org-sub">
-                Lingkungan kampus Politeknik Negeri Jember
-              </p>
-
-              <address class="contact-address">
-                Kampus Politeknik Negeri Jember<br />
-                Jember, Jawa Timur, Indonesia
-              </address>
-
-              <hr class="contact-divider" />
-
-              <div class="contact-meta-grid">
-                <div class="contact-meta-item">
-                  <span class="contact-meta-label">TELEPON / WHATSAPP</span>
-                  <a href="tel:+628124944360" class="contact-meta-value">
-                    0812-4944-360 (UJANG)
-                  </a>
-                </div>
-
-                <div class="contact-meta-item">
-                  <span class="contact-meta-label">EMAIL</span>
-                  <a
-                    href="mailto:tefakebuninovasi@polije.ac.id"
-                    class="contact-meta-value"
-                  >
-                    tefakebuninovasi@polije.ac.id
-                  </a>
-                </div>
-              </div>
-            </div>
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
           </div>
         </div>
       </section>
