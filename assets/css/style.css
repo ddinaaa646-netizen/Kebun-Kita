@@ -663,7 +663,7 @@ button {
 
 /* Struktur Pengelola (bagian dari Section 4) */
 .struktur-pengelola { margin-top: 48px; }
-.org-grid { ... }
+.org-grid
 .struktur-pengelola { margin-top: 48px; }
 
 .org-grid {
