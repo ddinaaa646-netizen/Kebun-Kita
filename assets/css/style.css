@@ -661,152 +661,65 @@ button {
   color: var(--color-ink-primary);
 }
 
-/* Struktur Pengelola (bagian dari Section 4) */
-.struktur-pengelola { margin-top: 48px; }
-.org-grid
-.struktur-pengelola { margin-top: 48px; }
+.pengelola { padding-block: 40px 56px; }
 
-.org-grid {
+.pengelola .pengelola__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-top: 16px;
+  grid-template-columns: repeat(4, 190px);
+  justify-content: start;
+  gap: 16px;
+  margin-top: 20px;
 }
 
-.org-card {
-  background: #eceee3;
-  border: 1px solid #dfe2d3;
+.pengelola .pengelola__kartu {
+  width: 190px;
+  background: #ebede3;
+  border: 1px solid #dcdfd0;
   border-radius: 12px;
-  padding: 10px 10px 14px;
+  padding: 8px;
   text-align: center;
 }
 
-.org-photo {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1 / 1;
-  background: #fff;
-  border-radius: 4px;
-  margin-bottom: 10px;
-}
-.org-photo::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 22%;
-  width: 36%;
-  aspect-ratio: 1 / 1;
-  transform: translateX(-50%);
-  background: #c4c4c4;
-  border-radius: 50%;
-}
-.org-photo::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -18%;
-  width: 78%;
-  height: 52%;
-  transform: translateX(-50%);
-  background: #c4c4c4;
-  border-radius: 50% 50% 0 0;
-}
-
-img.org-photo {
-  display: block;
+.pengelola .pengelola__foto {
   width: 100%;
-  object-fit: cover;
-}
-img.org-photo::before,
-img.org-photo::after { display: none; }
-
-.org-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  margin-bottom: 4px;
-  border-radius: 50%;
-  background: #d3e9d8;
-  color: #2f7d4a;
+  height: 170px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-.org-name {
-  margin: 0;
-  font-family: "JetBrains Mono", ui-monospace, "Courier New", monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.org-card--lead .org-name { font-weight: 700; }
-
-.org-role {
-  margin: 2px 0 0;
-  font-size: 0.65rem;
-  color: #4a4f43;
+.pengelola .pengelola__foto img,
+.pengelola .pengelola__foto svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 170px;
+  display: block;
 }
 
-@media (max-width: 700px) {
-  .org-grid { grid-template-columns: repeat(2, 1fr); }
+.pengelola .pengelola__foto img { object-fit: cover; }
+.pengelola .pengelola__foto svg * { fill: #c4c4c4; }
+
+.pengelola .pengelola__nama {
+  margin: 10px 0 2px;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
 }
 
-/* Section 5: Cerita dari Kebun */
-.stories-section {
-  background-color: var(--color-bg-stories);
-  padding-block: 68px 76px;
+.pengelola .pengelola__jabatan {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  opacity: 0.7;
 }
 
-.stories-header {
-  margin-bottom: 26px;
+@media (max-width: 860px) {
+  .pengelola .pengelola__grid { grid-template-columns: repeat(2, 190px); }
 }
 
-.stories-subtitle {
-  margin-top: 8px;
-  font-size: 13.5px;
-  color: var(--color-ink-body);
+@media (max-width: 420px) {
+  .pengelola .pengelola__grid { grid-template-columns: 190px; justify-content: center; }
 }
-
-.stories-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.story-card {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Section: Alur Kunjungan */
-.flow-section {
-  background-color: var(--color-bg-header);
-  padding-block: 72px 80px;
-}
-
-.flow-header {
-  max-width: 620px;
-  margin-bottom: 36px;
-}
-
-.flow-lead {
-  margin-top: 12px;
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: var(--color-ink-body);
-}
-
-.flow-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.flow-step {
-  position: relative;
-  padding-top: 8px;
-}
-
 /* garis penghubung antar langkah */
 .flow-step:not(:last-child)::after {
   content: "";
