@@ -1069,15 +1069,90 @@ button {
   flex-direction: column;
 }
 
-/* Alur Pemesanan Kunjungan (disatukan dalam Temukan Kebun Kita) */
+/* Jam Operasional & Alur Pemesanan Kunjungan */
 .visit-flow {
-  margin-top: 60px;
-  padding-top: 52px;
-  border-top: 1px solid var(--color-forest-line);
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--color-forest-line);
+}
+
+.operating-hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 20px 26px;
+  margin-top: 40px;
+  background-color: var(--color-bg-sage);
+  border: 1px solid rgba(25, 58, 39, 0.08);
+  border-radius: var(--radius-lg);
+}
+
+.operating-hours-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.operating-hours-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-forest);
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.operating-hours-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.operating-hours-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-ink-primary);
+}
+
+.operating-hours-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+}
+
+.operating-hours-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-primary);
+}
+
+.operating-hours-day {
+  font-weight: 600;
+  color: var(--color-forest);
+}
+
+.operating-hours-sep {
+  color: var(--color-ink-muted);
+}
+
+.operating-hours-time {
+  font-weight: 500;
+  color: var(--color-ink-body);
+  font-variant-numeric: tabular-nums;
 }
 
 .visit-flow-heading {
-  font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
 }
 
 .flow-header {
@@ -1657,8 +1732,22 @@ button {
   }
 
   .visit-flow {
-    margin-top: 44px;
-    padding-top: 40px;
+    margin-bottom: 44px;
+    padding-bottom: 44px;
+  }
+
+  .operating-hours {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px;
+    margin-top: 32px;
+    gap: 14px;
+  }
+
+  .operating-hours-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 
   .flow-steps {

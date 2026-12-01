@@ -182,20 +182,20 @@
                   </li>
                   <li>
                     <a
-                      href="#lokasi-kontak"
-                      class="nav-sublink"
-                      data-nav-sublink
-                    >
-                      Lokasi &amp; Kontak
-                    </a>
-                  </li>
-                  <li>
-                    <a
                       href="#alur-kunjungan"
                       class="nav-sublink"
                       data-nav-sublink
                     >
                       Alur Kunjungan
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#lokasi-kontak"
+                      class="nav-sublink"
+                      data-nav-sublink
+                    >
+                      Lokasi &amp; Kontak
                     </a>
                   </li>
                 </ul>
@@ -429,117 +429,15 @@
         </div>
       </section>
 
-      <!-- Section: Temukan Kebun Kita (Lokasi, Kontak & Alur Pemesanan Kunjungan) -->
-      <section class="location-section" id="lokasi-kontak" aria-labelledby="location-heading">
+      <!-- Section: Kunjungan & Temukan Kebun Kita -->
+      <section class="location-section" aria-labelledby="flow-heading">
         <div class="container">
-          <div class="location-header reveal">
-            <h2 class="section-heading" id="location-heading">
-              Temukan kebun kita
-            </h2>
-            <p class="location-lead">
-              Informasi lokasi, kontak pengelola, dan alur pemesanan kunjungan
-              untuk mengenal kebun lebih dekat.
-            </p>
-          </div>
-
-          <div class="location-grid">
-            <div class="map-card reveal">
-              <iframe
-                id="kebun-map-iframe"
-                class="map-iframe"
-                title="Peta lokasi Kebun Inovasi POLIJE"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2833.523572364188!2d113.7259483!3d-8.1574899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd695924d992c91%3A0x42e6942ddc43a5fa!2sKebun%20Inovasi%20POLIJE!5e1!3m2!1sid!2sid!4v1795441825680!5m2!1sid!2sid"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-
-              <button
-                type="button"
-                id="map-recenter-btn"
-                class="map-recenter-btn"
-                aria-label="Pusatkan ulang peta ke Kebun Inovasi POLIJE"
-              >
-                <svg
-                  class="map-recenter-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M12 2v3" />
-                  <path d="M12 19v3" />
-                  <path d="M2 12h3" />
-                  <path d="M19 12h3" />
-                  <circle cx="12" cy="12" r="7" />
-                </svg>
-                <span>Pusatkan Peta</span>
-              </button>
-
-              <p
-                id="map-status"
-                class="map-status"
-                role="status"
-                aria-live="polite"
-              ></p>
-            </div>
-
-            <div class="contact-details reveal" data-reveal-delay="120">
-              <h3 class="contact-org">Kebun Inovasi Polije</h3>
-              <p class="contact-org-sub">
-                Lingkungan kampus Politeknik Negeri Jember
-              </p>
-
-              <address class="contact-address">
-                Kampus Politeknik Negeri Jember<br />
-                Jember, Jawa Timur, Indonesia
-              </address>
-
-              <hr class="contact-divider" />
-
-              <div class="contact-meta-grid">
-                <div class="contact-meta-item">
-                  <span class="contact-meta-label">TELEPON / WHATSAPP</span>
-                  <a href="tel:+628124944360" class="contact-meta-value">
-                    0812-4944-360 (UJANG)
-                  </a>
-                </div>
-
-                <div class="contact-meta-item">
-                  <span class="contact-meta-label">WHATSAPP · SUGIANTO</span>
-                  <a
-                    href="https://wa.me/6281336595911"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-meta-value"
-                  >
-                    0813-3659-5911
-                  </a>
-                </div>
-
-                <div class="contact-meta-item contact-meta-item--full">
-                  <span class="contact-meta-label">EMAIL</span>
-                  <a
-                    href="mailto:tefakebuninovasi@polije.ac.id"
-                    class="contact-meta-value"
-                  >
-                    tefakebuninovasi@polije.ac.id
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Alur Pemesanan Kunjungan (disatukan di dalam Temukan Kebun Kita) -->
-          <div class="visit-flow" id="alur-kunjungan" aria-labelledby="flow-heading">
+          <!-- Alur Pemesanan Kunjungan & Jam Operasional -->
+          <div class="visit-flow" id="alur-kunjungan">
             <div class="flow-header reveal">
-              <h3 class="section-heading visit-flow-heading" id="flow-heading">
+              <h2 class="section-heading visit-flow-heading" id="flow-heading">
                 Alur pemesanan kunjungan
-              </h3>
+              </h2>
               <p class="flow-lead">
                 Ingin berkunjung bersama sekolah, komunitas, atau keluarga? Ikuti
                 langkah sederhana berikut.
@@ -549,7 +447,7 @@
             <ol class="flow-steps">
               <li class="flow-step reveal">
                 <span class="flow-num" aria-hidden="true">1</span>
-                <h4 class="flow-title">Hubungi pengelola</h4>
+                <h3 class="flow-title">Hubungi pengelola</h3>
                 <p class="flow-desc">
                   Kirim pesan lewat WhatsApp atau email untuk menyampaikan niat berkunjung.
                 </p>
@@ -557,7 +455,7 @@
 
               <li class="flow-step reveal" data-reveal-delay="100">
                 <span class="flow-num" aria-hidden="true">2</span>
-                <h4 class="flow-title">Sampaikan rencana</h4>
+                <h3 class="flow-title">Sampaikan rencana</h3>
                 <p class="flow-desc">
                   Sebutkan nama instansi, jumlah peserta, tanggal yang diinginkan, dan
                   kebutuhan kegiatan.
@@ -566,7 +464,7 @@
 
               <li class="flow-step reveal" data-reveal-delay="200">
                 <span class="flow-num" aria-hidden="true">3</span>
-                <h4 class="flow-title">Tunggu konfirmasi</h4>
+                <h3 class="flow-title">Tunggu konfirmasi</h3>
                 <p class="flow-desc">
                   Pengelola akan mengecek jadwal dan mengabari kamu bahwa kunjungan
                   disetujui atau perlu diganti tanggalnya.
@@ -575,12 +473,152 @@
 
               <li class="flow-step reveal" data-reveal-delay="300">
                 <span class="flow-num" aria-hidden="true">4</span>
-                <h4 class="flow-title">Datang &amp; belajar</h4>
+                <h3 class="flow-title">Datang &amp; belajar</h3>
                 <p class="flow-desc">
                   Datang sesuai jadwal dan ikuti kegiatan bersama pendamping di kebun.
                 </p>
               </li>
             </ol>
+
+            <div
+              class="operating-hours reveal"
+              aria-label="Jam Operasional Kebun Inovasi POLIJE"
+            >
+              <div class="operating-hours-heading">
+                <span class="operating-hours-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l-3.5 2" />
+                  </svg>
+                </span>
+                <h3 class="operating-hours-title">Jam Operasional</h3>
+              </div>
+
+              <ul class="operating-hours-list">
+                <li class="operating-hours-item">
+                  <span class="operating-hours-day">Senin–Jumat</span>
+                  <span class="operating-hours-sep" aria-hidden="true">·</span>
+                  <span class="operating-hours-time">08.00–16.00 WIB</span>
+                </li>
+                <li class="operating-hours-item">
+                  <span class="operating-hours-day">Sabtu</span>
+                  <span class="operating-hours-sep" aria-hidden="true">·</span>
+                  <span class="operating-hours-time">08.00–12.00 WIB</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Temukan Kebun Kita (Lokasi & Kontak) -->
+          <div class="location-block" id="lokasi-kontak" aria-labelledby="location-heading">
+            <div class="location-header reveal">
+              <h2 class="section-heading" id="location-heading">
+                Temukan kebun kita
+              </h2>
+              <p class="location-lead">
+                Informasi lokasi dan kontak pengelola untuk mengenal kebun lebih
+                dekat.
+              </p>
+            </div>
+
+            <div class="location-grid">
+              <div class="map-card reveal">
+                <iframe
+                  id="kebun-map-iframe"
+                  class="map-iframe"
+                  title="Peta lokasi Kebun Inovasi POLIJE"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2833.523572364188!2d113.7259483!3d-8.1574899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd695924d992c91%3A0x42e6942ddc43a5fa!2sKebun%20Inovasi%20POLIJE!5e1!3m2!1sid!2sid!4v1795441825680!5m2!1sid!2sid"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+
+                <button
+                  type="button"
+                  id="map-recenter-btn"
+                  class="map-recenter-btn"
+                  aria-label="Pusatkan ulang peta ke Kebun Inovasi POLIJE"
+                >
+                  <svg
+                    class="map-recenter-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2v3" />
+                    <path d="M12 19v3" />
+                    <path d="M2 12h3" />
+                    <path d="M19 12h3" />
+                    <circle cx="12" cy="12" r="7" />
+                  </svg>
+                  <span>Pusatkan Peta</span>
+                </button>
+
+                <p
+                  id="map-status"
+                  class="map-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <div class="contact-details reveal" data-reveal-delay="120">
+                <h3 class="contact-org">Kebun Inovasi Polije</h3>
+                <p class="contact-org-sub">
+                  Lingkungan kampus Politeknik Negeri Jember
+                </p>
+
+                <address class="contact-address">
+                  Kampus Politeknik Negeri Jember<br />
+                  Jember, Jawa Timur, Indonesia
+                </address>
+
+                <hr class="contact-divider" />
+
+                <div class="contact-meta-grid">
+                  <div class="contact-meta-item">
+                    <span class="contact-meta-label">TELEPON / WHATSAPP</span>
+                    <a href="tel:+628124944360" class="contact-meta-value">
+                      0812-4944-360 (UJANG)
+                    </a>
+                  </div>
+
+                  <div class="contact-meta-item">
+                    <span class="contact-meta-label">WHATSAPP · SUGIANTO</span>
+                    <a
+                      href="https://wa.me/6281336595911"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-meta-value"
+                    >
+                      0813-3659-5911
+                    </a>
+                  </div>
+
+                  <div class="contact-meta-item contact-meta-item--full">
+                    <span class="contact-meta-label">EMAIL</span>
+                    <a
+                      href="mailto:tefakebuninovasi@polije.ac.id"
+                      class="contact-meta-value"
+                    >
+                      tefakebuninovasi@polije.ac.id
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
