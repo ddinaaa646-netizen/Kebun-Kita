@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id">
   <head>
+    <!-- === PENGATURAN HALAMAN & METADATA === -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kebun Kita — Kebun Inovasi POLIJE</title>
@@ -15,20 +16,24 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Font Google (Lora & Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- File CSS utama -->
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
+    <!-- Tautan pintas aksesibilitas ke konten utama -->
     <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
 
-    <!-- Header / Navbar -->
+    <!-- === NAVBAR === -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
+        <!-- Logo dan nama instansi -->
         <a
           href="index.html"
           class="brand-link"
@@ -50,6 +55,7 @@
           </span>
         </a>
 
+        <!-- Tombol menu hamburger (tampilan mobile) -->
         <button
           type="button"
           class="nav-toggle"
@@ -63,8 +69,10 @@
           <span class="nav-toggle-bar" aria-hidden="true"></span>
         </button>
 
+        <!-- Daftar menu navigasi utama -->
         <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
           <ul class="nav-list">
+            <!-- Menu Beranda & submenu -->
             <li class="nav-item nav-item--dropdown" data-nav-dropdown>
               <div class="nav-item-trigger">
                 <a
@@ -119,6 +127,7 @@
               </div>
             </li>
 
+            <!-- Menu Tentang Kami & submenu -->
             <li class="nav-item nav-item--dropdown" data-nav-dropdown>
               <div class="nav-item-trigger">
                 <a href="tentang-kami.html" class="nav-link" data-nav-link>
@@ -200,12 +209,14 @@
           </ul>
         </nav>
       </div>
+      <!-- Garis progres scroll di bawah navbar -->
       <div class="header-progress" id="header-progress" aria-hidden="true"></div>
     </header>
 
     <main id="konten-utama">
-      <!-- Section 1: Hero Banner & Pengenalan -->
+      <!-- === HERO (BANNER & PENGENALAN) === -->
       <section class="hero-section" id="beranda" aria-labelledby="hero-title">
+        <!-- Gambar banner utama dan label pojok -->
         <div class="hero-media">
           <img
             src="assets/images/hero-kebun-inovasi.jpg"
@@ -220,6 +231,7 @@
           </div>
         </div>
 
+        <!-- Judul utama dan deskripsi singkat -->
         <div class="container hero-intro">
           <div class="hero-intro-left reveal">
             <p class="eyebrow">
@@ -239,9 +251,10 @@
         </div>
       </section>
 
-      <!-- Section 2: Statistik Ringkas -->
+      <!-- === STATISTIK RINGKAS === -->
       <section class="stats-section" aria-label="Ringkasan capaian Kebun Inovasi POLIJE">
         <div class="container">
+          <!-- Daftar angka capaian (ubah angka di atribut data-counter dan teksnya) -->
           <ul class="stats-grid">
             <li class="stat-item reveal">
               <span class="stat-value" data-counter="500" data-suffix="+">500+</span>
@@ -263,14 +276,16 @@
         </div>
       </section>
 
-      <!-- Section 3: Potret Kebun -->
+      <!-- === POTRET KEBUN === -->
       <section class="potret-section" id="potret-kebun" aria-labelledby="potret-heading">
         <div class="container">
           <h2 class="section-kicker-heading reveal" id="potret-heading">
             Potret kebun
           </h2>
 
+          <!-- Grid 4 foto potret kebun -->
           <div class="potret-grid">
+            <!-- Potret 1 -->
             <figure class="potret-card reveal">
               <div class="media-frame media-frame--potret">
                 <img
@@ -282,6 +297,7 @@
               </div>
             </figure>
 
+            <!-- Potret 2 -->
             <figure class="potret-card reveal" data-reveal-delay="80">
               <div class="media-frame media-frame--potret">
                 <img
@@ -293,6 +309,7 @@
               </div>
             </figure>
 
+            <!-- Potret 3 -->
             <figure class="potret-card reveal" data-reveal-delay="120">
               <div class="media-frame media-frame--potret">
                 <img
@@ -304,6 +321,7 @@
               </div>
             </figure>
 
+            <!-- Potret 4 -->
             <figure class="potret-card reveal" data-reveal-delay="200">
               <div class="media-frame media-frame--potret">
                 <img
@@ -319,10 +337,11 @@
       </section>
 
 
-      <!-- Section 4: Tentang TEFA Kebun Inovasi + Visi & Misi -->
+      <!-- === TENTANG TEFA KEBUN INOVASI === -->
       <section class="about-section" id="tentang-tefa" aria-labelledby="about-heading">
         <div class="container">
           <div class="about-split">
+            <!-- Teks penjelasan Tentang TEFA -->
             <div class="about-copy reveal">
               <h2 class="section-heading" id="about-heading">
                 Tentang TEFA Kebun Inovasi.
@@ -342,6 +361,7 @@
               </p>
             </div>
 
+            <!-- Kartu foto dan ringkasan fokus kebun -->
             <article class="about-feature reveal" data-reveal-delay="120">
               <div class="media-frame media-frame--about">
                 <img
@@ -367,7 +387,9 @@
             </article>
           </div>
 
+          <!-- === VISI & MISI === -->
           <div class="vision-mission-grid" id="visi-misi">
+            <!-- Kartu Visi -->
             <article class="vm-card vm-card--vision reveal">
               <div class="vm-header">
                 <span class="vm-badge vm-badge--light" aria-hidden="true">V</span>
@@ -380,6 +402,7 @@
               </p>
             </article>
 
+            <!-- Kartu Misi -->
             <article class="vm-card vm-card--mission reveal" data-reveal-delay="120">
               <div class="vm-header">
                 <span class="vm-badge vm-badge--dark" aria-hidden="true">M</span>
@@ -412,7 +435,7 @@
         </div>
       </section>
       
-      <!-- Section 5: Discover Our Garden (Shortcut ke Tentang Kami) -->
+      <!-- === AJAKAN KE HALAMAN TENTANG KAMI === -->
       <section class="discover-section" aria-labelledby="discover-heading">
         <div class="container discover-inner">
           <div class="discover-copy reveal">
@@ -429,6 +452,7 @@
             </p>
           </div>
 
+          <!-- Tombol menuju halaman Tentang Kami -->
           <div class="discover-action reveal" data-reveal-delay="100">
             <a href="tentang-kami.html" class="discover-btn">
               <span>Tentang Kami</span>
@@ -451,11 +475,12 @@
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- === FOOTER === -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-top">
           <h2 class="footer-heading">Tentang Kami</h2>
+          <!-- Tautan media sosial (Instagram, Facebook, YouTube) -->
           <div class="social-links" aria-label="Media sosial Kebun Inovasi Polije">
             <a
               href="https://www.instagram.com/"
@@ -523,12 +548,14 @@
         </div>
 
         <hr class="footer-divider" />
+        <!-- Teks hak cipta / nama unit -->
         <div class="footer-bottom">
           <p class="footer-copyright">Kebun Inovasi Polije</p>
         </div>
       </div>
     </footer>
 
+    <!-- === SCRIPT UTAMA === -->
     <script src="assets/js/script.js" defer></script>
   </body>
 </html>

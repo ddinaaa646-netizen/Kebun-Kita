@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id">
   <head>
+    <!-- === PENGATURAN HALAMAN & METADATA === -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tentang Kami — Kebun Kita | Kebun Inovasi POLIJE</title>
@@ -15,20 +16,24 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Font Google (Lora & Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- File CSS utama -->
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
+    <!-- Tautan pintas aksesibilitas ke konten utama -->
     <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
 
-    <!-- Header / Navbar -->
+    <!-- === NAVBAR === -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
+        <!-- Logo dan nama instansi -->
         <a
           href="index.html"
           class="brand-link"
@@ -50,6 +55,7 @@
           </span>
         </a>
 
+        <!-- Tombol menu hamburger (tampilan mobile) -->
         <button
           type="button"
           class="nav-toggle"
@@ -63,8 +69,10 @@
           <span class="nav-toggle-bar" aria-hidden="true"></span>
         </button>
 
+        <!-- Daftar menu navigasi utama -->
         <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
           <ul class="nav-list">
+            <!-- Menu Beranda & submenu -->
             <li class="nav-item nav-item--dropdown" data-nav-dropdown>
               <div class="nav-item-trigger">
                 <a href="index.html" class="nav-link" data-nav-link>
@@ -126,6 +134,7 @@
               </div>
             </li>
 
+            <!-- Menu Tentang Kami & submenu -->
             <li class="nav-item nav-item--dropdown" data-nav-dropdown>
               <div class="nav-item-trigger">
                 <a
@@ -204,11 +213,12 @@
           </ul>
         </nav>
       </div>
+      <!-- Garis progres scroll di bawah navbar -->
       <div class="header-progress" id="header-progress" aria-hidden="true"></div>
     </header>
 
     <main id="konten-utama">
-      <!-- Section: Struktur Pengelola -->
+      <!-- === STRUKTUR PENGELOLA === -->
       <section
         class="pengelola pengelola--page-start"
         id="struktur-pengelola"
@@ -223,7 +233,9 @@
             Struktur Pengelola
           </h1>
 
+          <!-- Daftar kartu pengelola kebun -->
           <div class="pengelola__grid">
+            <!-- Pengelola 1: Manajer -->
             <article class="pengelola__kartu reveal">
               <div class="pengelola__foto">
                 <!-- Ganti dengan foto asli: <img src="img/ujang.jpg" alt="Ujang Tri Cah"> -->
@@ -236,6 +248,7 @@
               <p class="pengelola__jabatan">Manajer</p>
             </article>
 
+            <!-- Pengelola 2: Koordinator Produksi -->
             <article class="pengelola__kartu reveal">
               <div class="pengelola__foto">
                 <svg viewBox="0 0 440 440" role="img" aria-label="Foto belum tersedia">
@@ -243,10 +256,11 @@
                   <path d="M49 440c0-110 70-160 171-160s171 50 171 160z" />
                 </svg>
               </div>
-              <p class="pengelola__nama">sugianto</p>
+              <p class="pengelola__nama">Sugianto</p>
               <p class="pengelola__jabatan">Koordinator Produksi</p>
             </article>
 
+            <!-- Pengelola 3: Koordinator Smart Farming -->
             <article class="pengelola__kartu reveal">
               <div class="pengelola__foto">
                 <svg viewBox="0 0 440 440" role="img" aria-label="Foto belum tersedia">
@@ -254,10 +268,11 @@
                   <path d="M49 440c0-110 70-160 171-160s171 50 171 160z" />
                 </svg>
               </div>
-              <p class="pengelola__nama">tosan</p>
+              <p class="pengelola__nama">Tosan</p>
               <p class="pengelola__jabatan">Koordinator Smart Farming</p>
             </article>
 
+            <!-- Pengelola 4: Marketing & Distribusi -->
             <article class="pengelola__kartu reveal">
               <div class="pengelola__foto">
                 <svg viewBox="0 0 440 440" role="img" aria-label="Foto belum tersedia">
@@ -265,15 +280,16 @@
                   <path d="M49 440c0-110 70-160 171-160s171 50 171 160z" />
                 </svg>
               </div>
-              <p class="pengelola__nama">lalang</p>
+              <p class="pengelola__nama">Lalang</p>
               <p class="pengelola__jabatan">Marketing &amp; Distribusi</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Section: Edukasi -->
+      <!-- === PROGRAM EDUKASI === -->
       <section class="edu-section" id="edukasi" aria-labelledby="edu-heading">
+        <!-- Judul dan pengantar program edukasi -->
         <div class="container edu-intro reveal">
           <h2 class="edu-intro-title" id="edu-heading">Edukasi di Kebun Inovasi</h2>
           <p class="edu-intro-lead">
@@ -281,6 +297,7 @@
           </p>
         </div>
 
+        <!-- Program 1: Pembelajaran Vokasi -->
         <div class="edu-row edu-row--sage">
           <div class="container edu-row-inner">
             <figure class="edu-row-media reveal">
@@ -304,6 +321,7 @@
           </div>
         </div>
 
+        <!-- Program 2: Budidaya Hortikultura -->
         <div class="edu-row edu-row--light">
           <div class="container edu-row-inner edu-row-inner--reverse">
             <figure class="edu-row-media reveal">
@@ -326,6 +344,7 @@
           </div>
         </div>
 
+        <!-- Program 3: Agrowisata Edukasi -->
         <div class="edu-row edu-row--sage">
           <div class="container edu-row-inner">
             <figure class="edu-row-media reveal">
@@ -349,7 +368,7 @@
         </div>
       </section>
 
-      <!-- Section: Cerita dari Kebun (Galeri) -->
+      <!-- === GALERI KEGIATAN (CERITA DARI KEBUN) === -->
       <section class="stories-section" id="galeri" aria-labelledby="stories-heading">
         <div class="container">
           <div class="stories-header reveal">
@@ -359,7 +378,9 @@
             </p>
           </div>
 
+          <!-- Grid 6 foto dokumentasi kegiatan -->
           <div class="stories-grid">
+            <!-- Foto galeri 1 -->
             <figure class="story-card reveal">
               <div class="media-frame media-frame--story">
                 <img
@@ -371,6 +392,7 @@
               </div>
             </figure>
 
+            <!-- Foto galeri 2 -->
             <figure class="story-card reveal" data-reveal-delay="100">
               <div class="media-frame media-frame--story">
                 <img
@@ -382,6 +404,7 @@
               </div>
             </figure>
 
+            <!-- Foto galeri 3 -->
             <figure class="story-card reveal" data-reveal-delay="200">
               <div class="media-frame media-frame--story">
                 <img
@@ -393,6 +416,7 @@
               </div>
             </figure>
 
+            <!-- Foto galeri 4 -->
             <figure class="story-card reveal">
               <div class="media-frame media-frame--story">
                 <img
@@ -404,6 +428,7 @@
               </div>
             </figure>
 
+            <!-- Foto galeri 5 -->
             <figure class="story-card reveal" data-reveal-delay="100">
               <div class="media-frame media-frame--story">
                 <img
@@ -415,6 +440,7 @@
               </div>
             </figure>
 
+            <!-- Foto galeri 6 -->
             <figure class="story-card reveal" data-reveal-delay="200">
               <div class="media-frame media-frame--story">
                 <img
@@ -429,10 +455,10 @@
         </div>
       </section>
 
-      <!-- Section: Kunjungan & Temukan Kebun Kita -->
+      <!-- === KUNJUNGAN & LOKASI KONTAK === -->
       <section class="location-section" aria-labelledby="flow-heading">
         <div class="container">
-          <!-- Alur Pemesanan Kunjungan & Jam Operasional -->
+          <!-- === ALUR PEMESANAN KUNJUNGAN === -->
           <div class="visit-flow" id="alur-kunjungan">
             <div class="flow-header reveal">
               <h2 class="section-heading visit-flow-heading" id="flow-heading">
@@ -444,6 +470,7 @@
               </p>
             </div>
 
+            <!-- Daftar 4 langkah pemesanan kunjungan -->
             <ol class="flow-steps">
               <li class="flow-step reveal">
                 <span class="flow-num" aria-hidden="true">1</span>
@@ -480,6 +507,7 @@
               </li>
             </ol>
 
+            <!-- === JAM OPERASIONAL === -->
             <div
               class="operating-hours reveal"
               aria-label="Jam Operasional Kebun Inovasi POLIJE"
@@ -516,7 +544,7 @@
             </div>
           </div>
 
-          <!-- Temukan Kebun Kita (Lokasi & Kontak) -->
+          <!-- === LOKASI & KONTAK === -->
           <div class="location-block" id="lokasi-kontak" aria-labelledby="location-heading">
             <div class="location-header reveal">
               <h2 class="section-heading" id="location-heading">
@@ -529,6 +557,7 @@
             </div>
 
             <div class="location-grid">
+              <!-- Peta Google Maps dan tombol pusatkan ulang -->
               <div class="map-card reveal">
                 <iframe
                   id="kebun-map-iframe"
@@ -540,6 +569,7 @@
                   referrerpolicy="strict-origin-when-cross-origin"
                 ></iframe>
 
+                <!-- Tombol untuk mengembalikan posisi peta ke titik awal -->
                 <button
                   type="button"
                   id="map-recenter-btn"
@@ -574,6 +604,7 @@
                 ></p>
               </div>
 
+              <!-- Alamat lengkap dan daftar kontak pengelola -->
               <div class="contact-details reveal" data-reveal-delay="120">
                 <h3 class="contact-org">Kebun Inovasi Polije</h3>
                 <p class="contact-org-sub">
@@ -587,11 +618,17 @@
 
                 <hr class="contact-divider" />
 
+                <!-- Daftar nomor WhatsApp dan email resmi -->
                 <div class="contact-meta-grid">
                   <div class="contact-meta-item">
-                    <span class="contact-meta-label">TELEPON / WHATSAPP</span>
-                    <a href="tel:+628124944360" class="contact-meta-value">
-                      0812-4944-360 (UJANG)
+                    <span class="contact-meta-label">WHATSAPP · UJANG</span>
+                    <a
+                      href="https://wa.me/628124944360"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-meta-value"
+                    >
+                      0812-4944-360
                     </a>
                   </div>
 
@@ -624,11 +661,12 @@
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- === FOOTER === -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-top">
           <h2 class="footer-heading">Tentang Kami</h2>
+          <!-- Tautan media sosial (Instagram, Facebook, YouTube) -->
           <div class="social-links" aria-label="Media sosial Kebun Inovasi Polije">
             <a
               href="https://www.instagram.com/"
@@ -697,12 +735,14 @@
 
         <hr class="footer-divider" />
 
+        <!-- Teks hak cipta / nama unit -->
         <div class="footer-bottom">
           <p class="footer-copyright">Kebun Inovasi Polije</p>
         </div>
       </div>
     </footer>
 
+    <!-- === SCRIPT UTAMA === -->
     <script src="assets/js/script.js" defer></script>
   </body>
 </html>

@@ -6,9 +6,8 @@
 (function () {
   "use strict";
 
-  /**
-   * Pure helper functions (digunakan oleh interaksi halaman dan mudah diuji).
-   */
+  // === FUNGSI BANTU (HELPER) ===
+  // Menentukan ID bagian halaman yang aktif berdasarkan posisi scroll
   function computeActiveSectionId(params) {
     var scrollY = params.scrollY;
     var headerHeight = params.headerHeight || 76;
@@ -36,6 +35,7 @@
     return activeId;
   }
 
+  // Memformat angka statistik dengan efek easing saat animasi hitung berjalan
   function formatCounterValue(target, progress, suffix) {
     var clampedProgress = Math.max(0, Math.min(1, progress));
     var eased = 1 - Math.pow(1 - clampedProgress, 3);
@@ -43,6 +43,7 @@
     return String(currentValue) + (suffix || "");
   }
 
+  // Memastikan URL iframe berasal dari tautan embed resmi Google Maps
   function isValidMapEmbedUrl(url) {
     if (typeof url !== "string") {
       return false;
@@ -50,6 +51,7 @@
     return url.indexOf("https://www.google.com/maps/embed?") === 0;
   }
 
+  // Menghitung rasio progres scroll halaman dari 0 sampai 1
   function computeScrollProgress(scrollY, documentHeight, viewportHeight) {
     var maxScrollable = (documentHeight || 0) - (viewportHeight || 0);
     if (maxScrollable <= 0) {
@@ -58,6 +60,7 @@
     return Math.max(0, Math.min(1, (scrollY || 0) / maxScrollable));
   }
 
+  // Ekspor fungsi bantu jika dijalankan di lingkungan modul pengujian
   var helpers = {
     computeActiveSectionId: computeActiveSectionId,
     formatCounterValue: formatCounterValue,
@@ -69,17 +72,18 @@
     module.exports = helpers;
   }
 
+  // Hentikan eksekusi DOM jika skrip tidak dijalankan di browser
   if (typeof window === "undefined" || typeof document === "undefined") {
     return;
   }
 
+  // Cek apakah pengguna mengaktifkan preferensi kurangi gerak (reduced motion)
   var prefersReducedMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /**
-   * 1. Navbar Dua Halaman: Dropdown, Mobile Toggle, Progress & Scroll-Spy
-   */
+  // === NAVBAR, DROPDOWN, MENU MOBILE & SCROLL-SPY ===
+  // Mengatur menu mobile, dropdown navigasi, scroll halus, garis progres, dan status menu aktif
   function initNavigation() {
     var header = document.getElementById("site-header");
     var toggleBtn = document.getElementById("nav-toggle");
@@ -99,6 +103,7 @@
       return;
     }
 
+    // Mengatur status buka atau tutup pada satu item dropdown
     var setDropdownState = function (item, isOpen) {
       item.classList.toggle("is-open", isOpen);
       var btn = item.querySelector("[data-dropdown-toggle]");
@@ -107,6 +112,7 @@
       }
     };
 
+    // Menutup seluruh dropdown kecuali item yang dikecualikan
     var closeAllDropdowns = function (exceptItem) {
       dropdownItems.forEach(function (item) {
         if (item !== exceptItem) {
@@ -115,6 +121,7 @@
       });
     };
 
+    // Mengatur buka atau tutup menu navigasi pada tampilan mobile
     var setMenuState = function (isOpen) {
       nav.classList.toggle("is-open", isOpen);
       toggleBtn.classList.toggle("is-open", isOpen);
@@ -137,11 +144,13 @@
       }
     };
 
+    // Buka atau tutup menu mobile saat tombol hamburger diklik
     toggleBtn.addEventListener("click", function () {
       var isCurrentlyOpen = nav.classList.contains("is-open");
       setMenuState(!isCurrentlyOpen);
     });
 
+    // Buka atau tutup panel dropdown saat tombol panahnya diklik
     dropdownItems.forEach(function (item) {
       var btn = item.querySelector("[data-dropdown-toggle]");
       if (!btn) {
@@ -192,6 +201,7 @@
       }
     });
 
+    // Menandai tautan navigasi yang sesuai dengan bagian aktif
     var setActiveLinks = function (links, hash, preserveCurrentPageAria) {
       links.forEach(function (link) {
         var isMatch = link.getAttribute("href") === hash;
@@ -206,6 +216,7 @@
       });
     };
 
+    // Mengatur perpindahan scroll halus saat tautan anchor (#bagian) diklik
     var bindSmoothAnchor = function (link, onAfterScroll) {
       link.addEventListener("click", function (event) {
         var href = link.getAttribute("href");
@@ -255,6 +266,7 @@
       });
     });
 
+    // Mengumpulkan elemen section dari daftar tautan anchor yang ada di halaman
     var collectSections = function (links) {
       var seen = {};
       return links
@@ -272,6 +284,7 @@
     var primarySections = collectSections(navLinks);
     var subSections = collectSections(subLinks);
 
+    // Memperbarui bayangan navbar, garis progres, dan penanda menu aktif saat di-scroll
     var updateOnScroll = function () {
       var scrollY = window.scrollY;
       var headerHeight = header.offsetHeight || 76;
@@ -318,6 +331,7 @@
       }
     };
 
+    // Pantau event scroll dan reset menu mobile saat layar diperbesar ke desktop
     window.addEventListener("scroll", updateOnScroll, { passive: true });
     window.addEventListener("resize", function () {
       if (window.innerWidth > 920) {
@@ -331,9 +345,8 @@
     updateOnScroll();
   }
 
-  /**
-   * 2. Scroll Reveal Halus Menggunakan IntersectionObserver
-   */
+  // === ANIMASI SCROLL REVEAL ===
+  // Memunculkan elemen berkelas .reveal secara halus saat masuk ke layar
   function initScrollReveal() {
     var revealElements = Array.prototype.slice.call(
       document.querySelectorAll(".reveal")
@@ -380,9 +393,8 @@
     });
   }
 
-  /**
-   * 3. Animasi Hitung Ringan untuk Statistik Saat Masuk Viewport
-   */
+  // === ANIMASI ANGKA STATISTIK ===
+  // Menjalankan animasi hitung angka statistik saat elemen terlihat di layar
   function initStatCounters() {
     var counters = Array.prototype.slice.call(
       document.querySelectorAll("[data-counter]")
@@ -396,6 +408,7 @@
       return;
     }
 
+    // Menjalankan animasi pertambahan angka dari 0 sampai nilai target
     var animateCounter = function (el) {
       var target = parseInt(el.getAttribute("data-counter"), 10);
       var suffix = el.getAttribute("data-suffix") || "";
@@ -441,10 +454,8 @@
     });
   }
 
-  /**
-   * 4. Tombol Recenter Peta Google Maps
-   * Mengembalikan tampilan iframe peta ke titik koordinat awal Kebun Inovasi POLIJE.
-   */
+  // === TOMBOL PUSATKAN ULANG PETA ===
+  // Mengembalikan tampilan iframe Google Maps ke titik koordinat awal Kebun Inovasi POLIJE
   function initMapRecenter() {
     var mapIframe = document.getElementById("kebun-map-iframe");
     var recenterBtn = document.getElementById("map-recenter-btn");
@@ -495,6 +506,8 @@
     });
   }
 
+  // === INISIALISASI HALAMAN ===
+  // Menjalankan seluruh fitur interaktif setelah struktur HTML selesai dimuat
   document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
     initScrollReveal();
