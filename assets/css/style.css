@@ -778,7 +778,114 @@ img.org-photo::after { display: none; }
   flex-direction: column;
 }
 
-/* Section 6: Temukan Kebun Kita (Lokasi & Kontak) */
+/* Section: Alur Kunjungan */
+.flow-section {
+  background-color: var(--color-bg-header);
+  padding-block: 72px 80px;
+}
+
+.flow-header {
+  max-width: 620px;
+  margin-bottom: 36px;
+}
+
+.flow-lead {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--color-ink-body);
+}
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.flow-step {
+  position: relative;
+  padding-top: 8px;
+}
+
+/* garis penghubung antar langkah */
+.flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 56px;
+  right: -12px;
+  height: 1px;
+  background-color: var(--color-forest-line);
+}
+
+.flow-num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-forest);
+  color: var(--color-white);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.flow-title {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.flow-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--color-ink-body);
+}
+
+.flow-cta {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.flow-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--color-forest);
+  background-color: var(--color-forest);
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.flow-btn:hover {
+  background-color: var(--color-forest-hover);
+}
+
+.flow-btn--ghost {
+  background-color: transparent;
+  color: var(--color-forest);
+}
+
+.flow-btn--ghost:hover {
+  background-color: var(--color-forest-soft);
+}
+
+/* ==========================================================================
+   Section 6: Temukan Kebun Kita (Lokasi & Kontak)
+   ========================================================================== */
 .location-section {
   background-color: var(--color-bg-canvas);
   padding-block: 72px 88px;
